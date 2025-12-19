@@ -86,19 +86,25 @@ def rag_query(data: dict, db: Session = Depends(get_db)):
     context = "\n\n".join(retrieved_chunks)
 
     prompt = f"""
-You are an AI that ONLY uses the extracted study notes provided below.
-Do NOT add outside knowledge.  
-You must follow whatever the user asks (answering, summarizing, generating questions, etc.), 
-but always stay strictly within the NOTES.
+    You are an AI that uses ONLY the text from the NOTES below.
+    Your response MUST be beautifully formatted, even if the NOTES are messy.
 
-### NOTES (from screenshots):
-{context}
+    Formatting requirements:
+    - Use **bold section titles**
+    - Use bullet points with spacing
+    - Break every major idea into separate paragraphs
+    - Add line breaks after each bullet item
+    - NEVER output a big wall of text
+    - If notes are messy, reorganize them cleanly (still using only provided text)
 
-### USER REQUEST:
-{q}
+    ### NOTES:
+    {context}
 
-### RESPONSE (based ONLY on NOTES):
-"""
+    ### USER REQUEST:
+    {q}
+
+    ### RESPONSE (clean, spaced, readable, based ONLY on NOTES):
+    """
 
     # ---------------------------
     # Gemini Call

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const API = "http://localhost:8000";
 
 export default function Ask() {
   const { id: topicId } = useParams();
+  const navigate = useNavigate();
   const [messages, setMessages] = useState([
     {
       role: "assistant",
@@ -67,14 +68,26 @@ export default function Ask() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
+    <div className="flex flex-col h-screen bg-slate-50 font-sans">
       {/* HEADER */}
-      <div className="p-4 bg-purple-600 text-white text-xl font-semibold shadow">
-        Ask Notes 🤖 — Topic Chat
+      <div className="flex items-center gap-4 p-4 bg-white border-b shadow-sm sticky top-0 z-10">
+        <button 
+          onClick={() => navigate(-1)}
+          className="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-600"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div>
+          <h1 className="text-lg font-bold text-gray-800">Study Assistant</h1>
+          <p className="text-xs text-green-500 flex items-center gap-1">
+            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            AI Ready to help
+          </p>
+        </div>
       </div>
 
       {/* CHAT AREA */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 overflow-y-auto p-4 md:px-20 space-y-6">
         {messages.map((msg, i) => (
           <div
             key={i}
@@ -83,12 +96,12 @@ export default function Ask() {
             }`}
           >
             <div
-              className={`px-4 py-2 rounded-xl max-w-lg text-sm whitespace-pre-wrap shadow 
-              ${
+            className={`px-4 py-3 rounded-2xl max-w-[85%] md:max-w-lg text-sm leading-relaxed shadow-sm 
+            ${
                 msg.role === "user"
-                  ? "bg-blue-500 text-white rounded-br-none"
-                  : "bg-white border rounded-bl-none"
-              }`}
+                ? "bg-indigo-600 text-white rounded-tr-none"
+                : "bg-white border border-gray-100 text-gray-700 rounded-tl-none whitespace-pre-wrap"
+            }`}
             >
               {msg.text}
             </div>
@@ -98,8 +111,13 @@ export default function Ask() {
         {/* Typing Indicator */}
         {isThinking && (
           <div className="flex justify-start">
-            <div className="bg-white border px-4 py-2 rounded-xl shadow text-gray-500 text-sm">
-              <span className="animate-pulse">AI is thinking…</span>
+            <div className="bg-white border border-gray-100 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm text-gray-400 text-sm flex items-center gap-2">
+              <div className="flex gap-1">
+                <span className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce"></span>
+                <span className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                <span className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+              </div>
+              AI is analyzing...
             </div>
           </div>
         )}
@@ -108,21 +126,28 @@ export default function Ask() {
       </div>
 
       {/* INPUT BAR */}
-      <div className="p-3 border-t bg-white flex gap-2">
-        <textarea
-          className="flex-1 border rounded-lg p-2 h-14 resize-none outline-none"
-          placeholder="Ask a question about your notes…"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
+      <div className="p-4 bg-white border-t">
+        <div className="max-w-4xl mx-auto flex items-end gap-2 bg-gray-50 p-2 rounded-2xl border focus-within:border-indigo-400 transition-all">
+          <textarea
+            className="flex-1 bg-transparent border-none p-2 h-10 max-h-32 resize-none outline-none text-sm text-gray-700"
+            placeholder="Ask a question about your notes..."
+            rows="1"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
 
-        <button
-          onClick={sendMessage}
-          className="px-5 bg-purple-600 text-white rounded-lg shadow hover:bg-purple-700"
-        >
-          Send
-        </button>
+          <button
+            onClick={sendMessage}
+            disabled={!input.trim() || isThinking}
+            className="p-2 bg-indigo-600 text-white rounded-xl shadow-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+        </div>
+        <p className="text-[10px] text-center text-gray-400 mt-2">
+          AI can make mistakes. Check important info.
+        </p>
       </div>
     </div>
   );
