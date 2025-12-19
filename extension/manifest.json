@@ -1,0 +1,34 @@
+{
+    "manifest_version": 3,
+    "name": "StudySnap Screenshot",
+    "version": "1.0",
+    "description": "Capture learning screenshots and send them to StudySnap.",
+  
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "tabs",
+      "storage"
+    ],
+  
+    "host_permissions": [
+      "<all_urls>"
+    ],
+  
+    "background": {
+      "service_worker": "background.js"
+    },
+  
+    "action": {
+      "default_popup": "popup.html"
+    },
+  
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["selector.js"],
+        "css": ["selector.css"]
+      }
+    ]
+  }
+  

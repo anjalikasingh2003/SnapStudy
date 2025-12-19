@@ -1,0 +1,9 @@
+#ss-overlay {
+    background: rgba(0,0,0,0.15);
+  }
+  
+  #ss-selection {
+    border: 2px solid #00bfff;
+    background: rgba(0,153,255,0.25);
+  }
+  

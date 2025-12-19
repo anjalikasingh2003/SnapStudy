@@ -1,0 +1,12 @@
+Flask
+SQLAlchemy
+FastAPI
+uvicorn
+pydantic
+requests
+pytest
+python-dotenv
+faiss-cpu
+sentence-transformers
+numpy
+google-generativeai
