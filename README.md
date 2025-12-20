@@ -46,6 +46,9 @@ The frontend is responsible for the user interface and user experience. It inclu
      Install the required Python packages:
      ```
      pip install -r requirements.txt
+     ```
+      ```
+     pip install  pytesseract Pillow
      ``` 
 
 3. **Frontend Setup**:
