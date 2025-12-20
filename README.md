@@ -1,24 +1,7 @@
-# StudySnap Project
+# SnapStudy Project
 
 StudySnap is a web application designed to help students manage their study materials and collaborate on topics. This project consists of a backend API built with Python and a frontend application built with modern web technologies.
 
-## Project Structure
-
-```
-studysnap
-├── backend
-│   ├── main.py
-│   ├── models.py
-│   ├── database.py
-│   ├── routers
-│   │   └── topics.py
-│   └── requirements.txt
-├── frontend
-│   ├── src
-│   ├── index.html
-│   └── package.json
-└── README.md
-```
 
 ## Backend
 
@@ -42,19 +25,28 @@ The frontend is responsible for the user interface and user experience. It inclu
 
 1. **Clone the repository**:
    ```
-   git clone <repository-url>
-   cd studysnap
+   git clone =https://github.com/anjalikasingh2003/SnapStudy.git
    ```
 
 2. **Backend Setup**:
+   - Create a file:
+      ```
+     backend/.env
+     ```
+      Add:
+      ```
+     GOOGLE_API_KEY="your_api_key_here"
+
+     ```
+      Or paste your key inside backend/routers/rag.py if you prefer.
    - Navigate to the backend directory:
      ```
      cd backend
      ```
-   - Install the required Python packages:
+     Install the required Python packages:
      ```
      pip install -r requirements.txt
-     ```
+     ``` 
 
 3. **Frontend Setup**:
    - Navigate to the frontend directory:
@@ -65,23 +57,31 @@ The frontend is responsible for the user interface and user experience. It inclu
      ```
      npm install
      ```
+4. **Extension Setup**:
+   - Open Chrome → Extensions → Enable Developer Mode
+   - Click Load unpacked
+   - Select the extension/ folder
+
+
 
 ## Usage
 
-- To start the backend server, run:
+- To start the backend server, first you have to download free Gemini key and paste it in backend/.env GOOGLE_API_KEY="", then run:
   ```
-  python main.py
+  uvicorn backend.main:app --reload --port 8000
   ```
-
+- Backend runs at:
+  ```
+  http://localhost:8000
+   
+  ```
 - To start the frontend application, run:
   ```
-  npm start
+  cd frontend
+  npm run dev
   ```
-
-## Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request for any improvements or bug fixes.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
+- Frontend runs at:
+  ```
+  http://localhost:5173
+   
+  ```
